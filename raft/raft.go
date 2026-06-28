@@ -514,9 +514,9 @@ func (rf *Raft) sendAppendEntries(peerIdx int, peerAddr string, term int) {
 		}
 		rf.checkAndAdvanceCommitIndex()
 	} else {
-		rf.nextIndex[peerIdx]--
+		rf.nextIndex[peerIdx] = 0
 		if rf.nextIndex[peerIdx] < 0 {
-			rf.nextIndex[peerIdx]--
+			rf.nextIndex[peerIdx] = 0
 		}
 	}
 }
